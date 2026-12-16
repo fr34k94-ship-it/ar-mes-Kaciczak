@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projekt — wynik MES w AR</title>
+<title>Projekt 08 — wynik MES w AR</title>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 <style>
   body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f4f4f4; color: #222; }
@@ -28,25 +28,25 @@
 <body>
 <header>
   <!-- F: tytuł projektu i Twoje imię i nazwisko -->
-  <h1>TU WPISZ TYTUŁ PROJEKTU</h1>
-  <p>Imię Nazwisko · projekt XX · Laboratorium rzeczywistości wirtualnej i rozszerzonej</p>
+  <h1>Analiza MES belki utwierdzonej obustronnie w AR</h1>
+  <p>Jan Kaciczak · projekt 08 · Laboratorium rzeczywistości wirtualnej i rozszerzonej</p>
 </header>
 <main>
 
   <h2>Dane wariantu</h2>
   <!-- F: przepisz z pliku opis_XX.txt -->
   <table>
-    <tr><td>Układ (podparcie i obciążenie)</td><td>TU WPISZ</td></tr>
-    <tr><td>Wymiary L × B × H</td><td>TU WPISZ mm</td></tr>
-    <tr><td>Materiał</td><td>TU WPISZ</td></tr>
-    <tr><td>Obciążenie</td><td>F = TU WPISZ N</td></tr>
+    <tr><td>Układ (podparcie i obciążenie)</td><td>Belka utwierdzona obustronnie (ściany x = 0 i x = L), obciążenie ciągłe na górnej powierzchni</td></tr>
+    <tr><td>Wymiary L × B × H</td><td>180 × 12 × 12 mm</td></tr>
+    <tr><td>Materiał</td><td>Mosiądz CuZn37 (E = 100 000 MPa, ν = 0,34, R<sub>e</sub> ≈ 200 MPa)</td></tr>
+    <tr><td>Obciążenie</td><td>F = 2000 N (łącznie, rozłożone)</td></tr>
   </table>
 
   <h2>Model 1 — naprężenia w scenie</h2>
   <!-- F: wpisz numer swojego projektu zamiast XX w ios-src -->
   <model-viewer
     src="projekt_scena.glb"
-    ios-src="projekt_XX.usdz"
+    ios-src="projekt_08.usdz"
     alt="Belka z mapą naprężeń von Misesa, utwierdzeniem i obciążeniem"
     ar
     ar-modes="scene-viewer quick-look webxr"
@@ -59,13 +59,13 @@
   </model-viewer>
 
   <!-- F: wpisz numer swojego projektu zamiast XX -->
-  <div class="legend"><img src="legenda_XX.png" alt="Legenda: skala kolorów naprężeń von Misesa"></div>
+  <div class="legend"><img src="legenda_08.png" alt="Legenda: skala kolorów naprężeń von Misesa"></div>
 
   <!-- F: dwa-trzy zdania własnymi słowami -->
-  <div class="info"><b>Przewidywanie:</b> TU WPISZ — gdzie spodziewałem(-am) się maksimum naprężeń i dlaczego.</div>
-  <div class="info"><b>Wynik:</b> TU WPISZ — gdzie jest maksimum według obliczeń i czy zgadza się z przewidywaniem.</div>
+  <div class="info"><b>Przewidywanie:</b> Maksimum naprężeń spodziewałem się w strefach utwierdzenia przy obu ścianach (x = 0 oraz x = L) w skrajnych włóknach górnych i dolnych przekroju, ponieważ przy obustronnym zamocowaniu i obciążeniu ciągłym tam występuje największa co do modułu wartość momentu gnącego. Największe ugięcie przewidziałem natomiast w połowie rozpiętości belki.</div>
+  <div class="info"><b>Wynik:</b> Według obliczeń MES maksimum naprężeń zredukowanych von Misesa (σ<sub>max</sub> = 100 MPa, kolor czerwony) występuje bezpośrednio przy obu ścianach utwierdzających na górnej i dolnej powierzchni belki, a najmniejsze naprężenia panują wzdłuż osi obojętnej. Wynik symulacji oraz miejsce maksymalnego ugięcia na środku rozpiętości w pełni zgadzają się z przewidywaniem teoretycznym.</div>
 
-  <h2>Model 2 — animacja ugięcia (przemieszczenia ×TU WPISZ)</h2>
+  <h2>Model 2 — animacja ugięcia (przemieszczenia ×100)</h2>
   <model-viewer
     src="projekt_animacja.glb"
     alt="Animacja ugięcia belki"
@@ -82,12 +82,12 @@
   <h2>Ocena wytrzymałości</h2>
   <!-- G: wartości z części G karty -->
   <table>
-    <tr><td>Największe naprężenie σ<sub>max</sub> (z legendy)</td><td>TU WPISZ MPa</td></tr>
-    <tr><td>Granica plastyczności R<sub>e</sub> (z opisu)</td><td>TU WPISZ MPa</td></tr>
-    <tr><td>Współczynnik bezpieczeństwa n = R<sub>e</sub> / σ<sub>max</sub></td><td>TU WPISZ</td></tr>
-    <tr><td>Prawdziwe największe ugięcie</td><td>TU WPISZ mm</td></tr>
+    <tr><td>Największe naprężenie σ<sub>max</sub> (z legendy)</td><td>100 MPa</td></tr>
+    <tr><td>Granica plastyczności R<sub>e</sub> (z opisu)</td><td>200 MPa</td></tr>
+    <tr><td>Współczynnik bezpieczeństwa n = R<sub>e</sub> / σ<sub>max</sub></td><td>2,0</td></tr>
+    <tr><td>Prawdziwe największe ugięcie</td><td>0,17 mm</td></tr>
   </table>
-  <div class="info"><b>Wniosek:</b> TU WPISZ — czy belka jest bezpieczna i co zmienić, żeby n było większe.</div>
+  <div class="info"><b>Wniosek:</b> Belka wykonana z mosiądzu CuZn37 jest bezpieczna — współczynnik bezpieczeństwa wynosi n = 2,0 &gt; 1 (σ<sub>max</sub> = 100 MPa &lt; R<sub>e</sub> = 200 MPa), więc materiał pracuje wyłącznie w zakresie sprężystym bez ryzyka trwałych odkształceń. Aby zwiększyć współczynnik bezpieczeństwa n, można zwiększyć wysokość przekroju poprzecznego H belki lub zastosować materiał o wyższej granicy plastyczności R<sub>e</sub> (np. stal konstrukcyjną S235/S355) bądź zmniejszyć obciążenie F.</div>
 
   <p class="hint">Android: Chrome z „Usługami Google Play dla AR” · iPhone: Safari (AR Quick Look).
   Białe tło = podgląd 3D — przełącz u góry na AR. · <a href="index.html">Strona z zajęć 1–2</a></p>
